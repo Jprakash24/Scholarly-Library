@@ -76,11 +76,13 @@ async function start() {
     console.log(`Server running on port ${PORT}`)
 
     // Keep Render free tier alive — ping self every 14 min to prevent spin-down
-    if (process.env.SERVER_URL) {
-      setInterval(() => {
-        fetch(`${process.env.SERVER_URL}/api/health`).catch(() => {})
-      }, 14 * 60 * 1000)
-    }
+    // Disabled: was keeping the service running 24/7 and burning through Render's
+    // 750 free instance-hours/month. Uncomment to re-enable.
+    // if (process.env.SERVER_URL) {
+    //   setInterval(() => {
+    //     fetch(`${process.env.SERVER_URL}/api/health`).catch(() => {})
+    //   }, 14 * 60 * 1000)
+    // }
   })
 }
 

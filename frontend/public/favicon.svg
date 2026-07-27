@@ -1,23 +1,28 @@
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-  <!-- Black circle -->
-  <circle cx="50" cy="50" r="50" fill="#111111"/>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#282732"/>
+      <stop offset="100%" stop-color="#0e0e10"/>
+    </linearGradient>
+    <linearGradient id="jGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d9ecff"/>
+      <stop offset="100%" stop-color="#839cb5"/>
+    </linearGradient>
+  </defs>
 
-  <!-- Large J letterform in grey -->
-  <text x="50" y="80" text-anchor="middle"
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="50" fill="url(#bg)"/>
+
+  <!-- Thin inner ring accent -->
+  <circle cx="50" cy="50" r="43" fill="none" stroke="#839cb5" stroke-width="0.6" opacity="0.5"/>
+
+  <!-- Large J letterform -->
+  <text x="48" y="76" text-anchor="middle"
     font-family="'Playfair Display', 'Georgia', serif"
-    font-size="88" font-weight="700"
-    fill="#888888" opacity="0.9"
+    font-size="72" font-weight="700"
+    fill="url(#jGrad)"
     letter-spacing="-2">J</text>
 
-  <!-- Script "JPrakash" overlay -->
-  <text x="50" y="52" text-anchor="middle"
-    font-family="'Cormorant Garamond', 'Palatino Linotype', serif"
-    font-size="14" font-style="italic" font-weight="400"
-    fill="#ffffff" letter-spacing="1">JPrakash</text>
-
-  <!-- LIBRARY text at bottom of circle -->
-  <text x="50" y="82" text-anchor="middle"
-    font-family="'Playfair Display', 'Georgia', serif"
-    font-size="9.5" font-weight="400"
-    fill="#ffffff" letter-spacing="5">LIBRARY</text>
+  <!-- Small accent dot beneath J's hook -->
+  <circle cx="38" cy="66" r="1.6" fill="#d9ecff" opacity="0.9"/>
 </svg>
