@@ -1,5 +1,7 @@
 require('dotenv').config()
-require('dns').setDefaultResultOrder('ipv4first')
+const dns = require('dns')
+dns.setDefaultResultOrder('ipv4first')
+dns.setServers(['8.8.8.8', '1.1.1.1'])
 const express     = require('express')
 const cors        = require('cors')
 const compression = require('compression')

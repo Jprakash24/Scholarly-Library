@@ -19,6 +19,7 @@ export const P = {
   adminMaterialsActions: '/admin/materials/actions',
   adminMaterialsFiles: '/admin/materials/files',
   adminMaterialsAdd: '/admin/materials/add',
+  adminMaterialsBulk: '/admin/materials/bulk',
   adminMaterialsAddFiles: '/admin/materials/add-files',
   adminMaterialsEdit: (id) => `/admin/materials/${id}/edit`,
   adminSavedHistory: '/admin/saved-history',

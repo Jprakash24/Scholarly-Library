@@ -26,6 +26,7 @@ const AdminBorrowsPage       = lazy(() => import('./pages/admin/AdminBorrowsPage
 const MaterialsPage          = lazy(() => import('./pages/admin/MaterialsPage'))
 const MaterialsFilesPage     = lazy(() => import('./pages/admin/MaterialsFilesPage'))
 const AddMaterialPage        = lazy(() => import('./pages/admin/AddMaterialPage'))
+const BulkUploadMaterialsPage = lazy(() => import('./pages/admin/BulkUploadMaterialsPage'))
 const UpdateMaterialPage     = lazy(() => import('./pages/admin/UpdateMaterialPage'))
 const AdminSavedHistoryPage  = lazy(() => import('./pages/admin/AdminSavedHistoryPage'))
 const AdminBorrowHistoryPage = lazy(() => import('./pages/admin/AdminBorrowHistoryPage'))
@@ -196,6 +197,14 @@ export default function App() {
               }
             />
             <Route path="/admin/materials/add-files" element={<Navigate to="/admin/materials/add" replace />} />
+            <Route
+              path="/admin/materials/bulk"
+              element={
+                <ProtectedRoute requireAdmin>
+                  <AdminPageWrapper><BulkUploadMaterialsPage /></AdminPageWrapper>
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/admin/borrow-history"
               element={

@@ -1,4 +1,7 @@
+const { parse } = require('csv-parse/sync')
 const Material = require('../models/Material')
+
+const VALID_KINDS = new Set(['book', 'notes', 'pyq'])
 
 async function getAll(req, res, next) {
   try {
@@ -68,4 +71,49 @@ async function remove(req, res, next) {
   }
 }
 
-module.exports = { getAll, getOne, create, update, remove }
+async function bulkCreate(req, res, next) {
+  try {
+    if (!req.file) return res.status(400).json({ message: 'No CSV file uploaded' })
+
+    let rows
+    try {
+      rows = parse(req.file.buffer, { columns: true, skip_empty_lines: true, trim: true })
+    } catch (err) {
+      return res.status(400).json({ message: `Could not parse CSV: ${err.message}` })
+    }
+    if (rows.length === 0) return res.status(400).json({ message: 'CSV has no data rows' })
+
+    const docs = []
+    const failed = []
+
+    rows.forEach((row, i) => {
+      const rowNum = i + 2 // header is row 1
+      const title = row.title?.trim()
+      const kind = row.kind?.trim().toLowerCase()
+
+      if (!title) return failed.push({ row: rowNum, reason: 'Missing title' })
+      if (!VALID_KINDS.has(kind)) return failed.push({ row: rowNum, reason: `Invalid kind "${row.kind || ''}" (must be book, notes, or pyq)` })
+
+      const copies = kind === 'book' ? Math.max(1, parseInt(row.totalCopies, 10) || 1) : 1
+      docs.push({
+        title,
+        author: row.author?.trim() || '',
+        kind,
+        categoryLabel: row.categoryLabel?.trim() || '',
+        description: row.description?.trim() || '',
+        coverUrl: row.coverUrl?.trim() || '',
+        fileUrl: row.fileUrl?.trim() || '',
+        totalCopies: copies,
+        availableCopies: copies,
+        addedBy: req.user._id,
+      })
+    })
+
+    const created = docs.length ? await Material.insertMany(docs, { ordered: false }) : []
+    res.status(201).json({ createdCount: created.length, failedCount: failed.length, total: rows.length, failed })
+  } catch (err) {
+    next(err)
+  }
+}
+
+module.exports = { getAll, getOne, create, update, remove, bulkCreate }

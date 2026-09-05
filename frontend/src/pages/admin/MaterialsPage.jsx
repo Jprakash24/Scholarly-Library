@@ -97,6 +97,10 @@ export default function MaterialsPage() {
           actions={
             <>
               <ViewToggle patronTo={P.userDashboard} librarianTo={P.adminMaterials} />
+              <button type="button" className="flex items-center gap-1.5 bg-surface-container-high text-on-surface px-5 py-2 rounded-full font-label-sm text-label-sm hover:bg-surface-container-highest active:scale-95 transition-all border border-outline-variant" onClick={() => navigate(P.adminMaterialsBulk)}>
+                <span className="material-symbols-outlined text-[16px]">upload_file</span>
+                <span className="hidden sm:inline">Bulk Upload</span>
+              </button>
               <button type="button" className="flex items-center gap-1.5 bg-secondary text-on-secondary px-5 py-2 rounded-full font-label-sm text-label-sm hover:opacity-90 active:scale-95 transition-all shadow-md" onClick={() => navigate(P.adminMaterialsAdd)}>
                 <span className="material-symbols-outlined text-[16px]">add</span>
                 <span className="hidden sm:inline">Add Material</span>
