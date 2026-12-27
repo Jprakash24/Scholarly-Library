@@ -182,11 +182,54 @@
 /* ════════════════════════════════════════════════════════════
    ANIMATIONS
    ════════════════════════════════════════════════════════════ */
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
+@keyframes page-enter {
+  from { opacity: 0; }
 }
-main { animation: fadeSlideUp 0.24s cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+@keyframes content-enter {
+  from { opacity: 0; translate: 0 12px; }
+}
+
+@keyframes illustration-enter {
+  from { opacity: 0; scale: .94; translate: 0 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep fixed headers and dialogs anchored to the viewport. */
+  main, .material-viewer { animation: page-enter 220ms ease-out; }
+
+  :where(main h1, main form > div, main > section, main tbody > tr:nth-child(-n+8),
+         .sch-intro, .sch-actions, .sch-grid article, .sch-home dl div) {
+    animation: content-enter 360ms cubic-bezier(.2,.75,.25,1) backwards;
+  }
+
+  :where(main form > div, main > section, main tbody > tr:nth-child(-n+8),
+         .sch-grid article, .sch-home dl div):nth-child(2) { animation-delay: 45ms; }
+  :where(main form > div, main > section, main tbody > tr:nth-child(-n+8),
+         .sch-grid article, .sch-home dl div):nth-child(3) { animation-delay: 90ms; }
+  :where(main form > div, main > section, main tbody > tr:nth-child(-n+8),
+         .sch-grid article, .sch-home dl div):nth-child(n+4) { animation-delay: 135ms; }
+
+  .sch-intro { animation-delay: 90ms; }
+  .sch-actions { animation-delay: 160ms; }
+  .sch-hero img { animation: illustration-enter 600ms ease-out 80ms backwards; }
+  .sch-actions .sch-button span { transition: translate 180ms ease; }
+  .sch-actions .sch-button:is(:hover, :focus-visible) span { translate: 4px 0; }
+
+  :where(button, a, input, select, textarea) {
+    transition: color 160ms, background-color 160ms, border-color 160ms,
+                box-shadow 160ms, scale 140ms ease-out;
+  }
+  :where(button:enabled, .sch-button):active { scale: .97; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, #root, #root *, #root *::before, #root *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 @keyframes toast-slide-up {
   from { opacity: 0; transform: translateY(20px); }

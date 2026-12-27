@@ -68,7 +68,7 @@ export default function MaterialViewerPage() {
   const kindIcon = KIND_ICON[material.kind] ?? 'insert_drive_file'
 
   return (
-    <div className="fixed inset-0 z-[200] bg-[#1a1a2e] flex flex-col overflow-hidden">
+    <div className="material-viewer fixed inset-0 z-[200] bg-[#1a1a2e] flex flex-col overflow-hidden">
 
       {/* ── Top toolbar ── */}
       <header className="flex items-center gap-4 px-4 py-3 bg-[#12121e] border-b border-white/10 shrink-0">
@@ -103,7 +103,7 @@ export default function MaterialViewerPage() {
         )}
 
         {/* Download */}
-        {hasFile && (canDownload || true) && (
+        {hasFile && canDownload && (
           <a
             href={fileUrl}
             download
@@ -127,6 +127,8 @@ export default function MaterialViewerPage() {
             className="w-full h-full border-0"
             style={{ minHeight: '100%' }}
           />
+        ) : hasFile && !canDownload ? (
+          <p className="p-8 text-center text-white">Preview unavailable for this file type. Contact your librarian for access.</p>
         ) : hasFile ? (
           /* Non-PDF file: show download card */
           <div className="flex flex-col items-center justify-center h-full gap-6 text-white p-8">

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 480">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1">
+   <stop stop-color="#242949"/><stop offset=".5" stop-color="#605778"/><stop offset=".8" stop-color="#e49772"/>
+  </linearGradient>
+  <linearGradient id="paper">
+   <stop stop-color="#edb879"/><stop offset=".52" stop-color="#fff2c9"/><stop offset="1" stop-color="#d79b66"/>
+  </linearGradient>
+  <clipPath id="arch"><path d="M72 366V216a188 188 0 0 1 376 0v150Z"/></clipPath>
+  <path id="star" d="M0-12Q1 0 8 0Q1 0 0 12Q-1 0-8 0Q-1 0 0-12" fill="#ffdf98"/>
+  <path id="pine" d="M0 0l-23 2 16-26-13 4 15-26-10 4L0-85l15 43-10-4 15 26-13-4L23 2Z"/>
+  <g id="pages">
+   <path d="M260 438Q185 395 36 409L80 309Q182 296 260 363" fill="#b4754a" stroke="#ebb968" stroke-width="4"/>
+   <path d="M260 434Q191 391 44 403L91 304Q197 307 260 363" fill="#f2cd91"/>
+   <path d="M260 431Q177 375 53 397M260 427Q179 366 61 388M260 423Q172 352 70 378" fill="none" stroke="#c18b58" stroke-width="2"/>
+   <path d="M260 424Q182 345 68 380L112 287Q203 278 260 354Z" fill="url(#paper)"/>
+   <path d="M260 424Q195 340 90 363L131 274Q201 275 260 354Z" fill="url(#paper)"/>
+   <path d="M260 421Q210 332 114 342L155 257Q223 273 260 354Z" fill="url(#paper)"/>
+  </g>
+ </defs>
+ <path d="M61 362V216a199 199 0 0 1 398 0v146" stroke="#af895a" fill="none"/>
+ <g clip-path="url(#arch)">
+  <path fill="url(#sky)" d="M70 20h380v350H70z"/>
+  <circle cx="299" cy="146" r="61" fill="#ffd789" opacity=".1"/>
+  <circle cx="299" cy="146" r="48" fill="#ffdc94"/>
+  <path fill="#95697a" d="M65 215l81-46 74 60 62-38 35 14 91-50 55 39v150H65Z"/>
+  <path fill="#59496b" d="M66 166l60 52 28-8 87 57 129-60 20 5 60-47v200H66Z"/>
+  <path fill="#353450" d="M66 222l100 29 101 68 92-82 91-20v150H66Z"/>
+  <g fill="#191d35">
+   <use href="#pine" transform="translate(94 320) scale(1.7)"/><use href="#pine" x="130" y="300"/>
+   <use href="#pine" transform="translate(415 334) scale(1.65)"/><use href="#pine" x="370" y="311"/>
+   <path d="M65 275L260 358 450 262v118H65Z"/>
+  </g>
+  <path stroke="#fce1aa" stroke-linecap="round" stroke-width="3" d="M163 131h0m17-35h0m37 62h0m8-92h0m46 14h0m75 11h0m38 55h0m-202 30h0m80 30h0m-17-81h0"/>
+ </g>
+ <use href="#star" x="207" y="112"/><use href="#star" x="370" y="130"/><use href="#star" x="139" y="152"/>
+ <use href="#star" transform="translate(63 104) scale(1.6)"/><use href="#star" x="458" y="76"/>
+ <use href="#star" transform="translate(479 257) scale(1.5)"/><use href="#star" x="38" y="242"/>
+ <ellipse cx="260" cy="442" rx="233" ry="16" fill="#070a14"/>
+ <path d="M260 442Q195 406 25 419L68 322M260 442Q325 406 495 419L452 322" fill="#292c42" stroke="#ba7445" stroke-width="8" stroke-linejoin="round"/>
+ <use href="#pages"/><use href="#pages" transform="translate(520) scale(-1 1)"/>
+ <path d="M337 388l27-6 19 70-19-11-12 17Z" fill="#b54c38"/>
+</svg>
